@@ -1,70 +1,59 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Atomic Blog — Memoization Practice
 
-## Available Scripts
+This project is my practice fork of Jonas Schmedtmann's "Atomic Blog" course project. I used the app to experiment with React performance optimizations, specifically `React.memo`, `useMemo`, and `useCallback`.
 
-In the project directory, you can run:
+## Purpose
 
-### `npm start`
+- Practice applying memoization techniques to a small React app.
+- Understand when to use `useMemo` and `useCallback` and how `React.memo` helps prevent unnecessary re-renders.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## What I changed / practiced
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Implemented `React.memo` for components that benefit from shallow prop memoization.
+- Used `useMemo` to memoize expensive calculations and derived data.
+- Applied `useCallback` to stable callback references passed to child components.
+- Explored trade-offs and identified cases where memoization is unnecessary.
 
-### `npm test`
+## Getting started
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Prerequisites: Node.js (16+) and npm.
 
-### `npm run build`
+Install dependencies:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Run the app in development mode:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm start
+```
 
-### `npm run eject`
+The app will open at http://localhost:3000 by default.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Notable files
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- `src/App.js` — Main app entry (baseline implementation).
+- `src/App-memo.js` — Version used to experiment with `React.memo`.
+- `src/App-v1.js` — Early iteration used for comparisons.
+- `src/Context/PostContext.js` — Context for posts and related logic.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Notes and tips
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Memoization can reduce renders but adds complexity; always measure before optimizing.
+- Prefer `React.memo` for pure functional components receiving props.
+- Use `useCallback` when passing callbacks to memoized children, and `useMemo` for expensive derived values.
 
-## Learn More
+## Profiler & DevTools
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- Used the React Profiler (React DevTools) to measure render times and identify unnecessary renders.
+- Typical workflow: run the app, open React DevTools → Profiler, record an interaction, then analyze the flamegraph and ranked commit list.
+- Look for components with frequent commits or long commit durations — these are good candidates for `React.memo` or memoization.
+- Use the "Highlight updates" and "Wasted renders" views to spot components that re-render without visual changes.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
 
-### Code Splitting
+## Credits
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Original project and course by Jonas Schmedtmann. This repository contains my personal practice changes only.
