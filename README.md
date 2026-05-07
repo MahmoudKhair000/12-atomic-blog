@@ -17,21 +17,95 @@ This project is my practice fork of Jonas Schmedtmann's "Atomic Blog" course pro
 
 ## Getting started
 
-Prerequisites: Node.js (16+) and npm.
+Prerequisites
 
-Install dependencies:
+- Node.js 16+ (recommended 18+) and npm, or another package manager such as `yarn` or `pnpm`.
+
+Install dependencies
+
+Using npm:
 
 ```bash
 npm install
 ```
 
-Run the app in development mode:
+Using yarn:
+
+```bash
+yarn install
+```
+
+Development
+
+Start the development server:
 
 ```bash
 npm start
+# or
+yarn start
 ```
 
-The app will open at http://localhost:3000 by default.
+By default the app opens at http://localhost:3000. To run on a different port, set the `PORT` environment variable:
+
+Windows (PowerShell):
+
+```powershell
+$env:PORT=4000; npm start
+```
+
+macOS / Linux:
+
+```bash
+PORT=4000 npm start
+```
+
+Build for production
+
+```bash
+npm run build
+# or
+yarn build
+```
+
+Serve the production build locally (optional):
+
+```bash
+npx serve -s build -l 3000
+```
+
+Tests
+
+Run the test runner in interactive watch mode:
+
+```bash
+npm test
+# or
+yarn test
+```
+
+Other scripts
+
+- `npm run eject` — permanently ejects CRA configuration (use only if you know why).
+
+Environment variables
+
+- Create a `.env` file at the project root for custom values. Prefix variables with `REACT_APP_` to expose them to the app (e.g. `REACT_APP_API_URL=https://api.example.com`).
+
+Troubleshooting
+
+- If the port is already in use, set `PORT` or kill the occupying process.
+- If you see dependency errors, try removing `node_modules` and reinstalling:
+
+```bash
+rm -rf node_modules package-lock.json && npm install
+```
+
+- If npm cache causes issues:
+
+```bash
+npm cache clean --force
+```
+
 
 ## Notable files
 
